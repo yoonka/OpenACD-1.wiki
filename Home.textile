@@ -2,3 +2,4 @@ Welcome to the OpenACD wiki!
 
 * [[overview|Overview]]
 * [[getting started|Getting Started]]
+* [[screenshots|Screenshots]]
