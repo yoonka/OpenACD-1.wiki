@@ -1,0 +1,20 @@
+Agent login screen.
+!http://eagle.bsd.st/~andrew/cpxshots/login.png!
+
+Agent home screen:
+!http://eagle.bsd.st/~andrew/cpxshots/home.png!
+
+Agent ringing with an email (optional URL pop also shown):
+!http://eagle.bsd.st/~andrew/cpxshots/ringing.png!
+
+Agent oncall with an email:
+!http://eagle.bsd.st/~andrew/cpxshots/email.png!
+
+Agent composing an email reply:
+!http://eagle.bsd.st/~andrew/cpxshots/emailreply.png!
+
+Agent (using a different theme) oncall with a voice call (sliders to adjust volume at FreeSWITCH shown):
+!http://eagle.bsd.st/~andrew/cpxshots/oncall-levels.png!
+
+Agent in wrapup with an email:
+!http://eagle.bsd.st/~andrew/cpxshots/wrapup.png!
