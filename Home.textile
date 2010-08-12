@@ -2,5 +2,5 @@ Welcome to the OpenACD wiki!
 
 * [[overview|Overview]]
 * [[getting started|Getting Started]]
-* [[load testing||Load Testing]]
+* [[load testing|Load Testing]]
 * [[screenshots|Screenshots]]
