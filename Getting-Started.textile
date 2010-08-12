@@ -15,21 +15,29 @@ h2. Configuring FreeSWITCH interoperability
 
 One of the first things you'll likely want to do is configure FreeSWITCH interconnection (so calls can get into queue, agents can make outbound calls, etc). In the administration page, click the 'Media Types' tab at the top and select 'freeswitch_media_manager' from the sidebar. You can now configure the node name of the FreeSWITCH mod_erlang_event instance (it defaults to freeswitch@hostname where hostname is the name of the machine) and the dial string, which is the string used to dial external numbers (outbound calls, agents using a landline, etc). The dial string is described in the tooltip on the page and further information on it can be found on the "FreeSWITCH wiki.":http://wiki.freeswitch.org/wiki/Freeswitch_IVR_Originate
 
+h3. Dialplan
+
 To send calls into an OpenACD queue from a FreeSWITCH dialplan, you can configure an extension like the following:
 
 <pre><code>
-  <extension name="My Client's Extension">
-    <condition field="destination_number" expression="^5551234$">
-      <action application="answer"/>
-      <action application="set" data="domain_name=$${domain}"/>
-      <action application="set" data="brand=1"/>
-      <action application="set" data="queue=MyQueue"/>
-      <action application="set" data="allow_voicemail=true"/>
-      <action application="erlang_sendmsg" data="freeswitch_media_manager nodename@hostname inivr ${uuid}"/>
-      <action application="playback" data="hello.wav"/>
-      <action application="erlang" data="freeswitch_media_manager:! nodename@hostname"/>
-    </condition>
-  </extension>
+<extension name="My Client's Extension">
+  <condition field="destination_number" expression="^5551234$">
+    <action application="answer"/>
+    <action application="set" data="domain_name=$${domain}"/>
+    <action application="set" data="brand=1"/>
+    <action application="set" data="queue=MyQueue"/>
+    <action application="set" data="allow_voicemail=true"/>
+    <action application="erlang_sendmsg" data="freeswitch_media_manager nodename@hostname inivr ${uuid}"/>
+    <action application="playback" data="hello.wav"/>
+    <action application="erlang" data="freeswitch_media_manager:! nodename@hostname"/>
+  </condition>
+</extension>
 </code></pre>
 
 So if the call's destination number matches 5551234 the call is tagged as being for Brand 1, set to be put into a queue named 'MyQueue', allowed to leave a voicemail while waiting in queue (by pressing *), OpenACD is sent a message that the call is in IVR (in case you have a long IVR or you wish to track IVR abandonment), a sound file is played and then the call control is yielded to OpenACD. You'll need to change the erlang nodename to match your setup (obviously). Once the call hits the last step of the dialplan, its put in the queue 'MyQueue' (or, if that does not exist, the default queue), played music on hold and waits for an agent to be available.
+
+h4. Agents
+
+Agents, when they login are allowed to select the telephone device they can be reached at. This includes SIP registrations, SIP URIs and PSTN numbers. If the agent select SIP registration and doesn't configure a registration name, it defaults to their login name. So an agent logging in as 'agent' would configure their phone to register to FreeSWITCH as 'agent' with the password their OpenACD account authenticates with. OpenACD computes the a1-hash and serves it to FreeSWITCH so the phone can share credentials with the agent. However, this means that the agent MUST log into the web interface on port 5050 BEFORE they register their phone, or the registration will fail.
+
+Alternatively, a normal FreeSWITCH user directory can be provisioned and the user can enter the registration name in the field provided. They can also provide a sip URI or a normal telephone number to be reached at.
