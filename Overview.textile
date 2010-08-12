@@ -29,3 +29,4 @@ OpenACD itself provides features like the following:
 * Web based agent interaction
 * Detailed logging of CDRs and agent activity
 * Rules engine for queues - allow automated rules to play announcments, modify priority, modify skills, etc based on various trigger conditions
+* Multi-tenant - able to support multiple clients or departments in one instance
