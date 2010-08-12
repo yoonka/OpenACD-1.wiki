@@ -19,4 +19,12 @@ On my i7 macbook pro, this load generates 9 threads consuming < 10% cpu (out of 
 
 h3. Media Testing
 
-Micah wrote a framework for doing media testing with OpenACD, but he hasn't documented it yet. Maybe he'll put it here.
+Media testing sets up bots to push and answer calls through FreeSWITCH.  It is geared toward evaluating load on a heavy system as well as network load.
+
+The simplest set up requires two nodes, each with its own FreeSWITCH installation, ideally on separate hardware.  One node will act as the call center, while the other will generate the calls (sip_bot node).  On the call center node, set up OpenACD and FreeSWITCH as described in getting started.
+
+On the sip_bot node, build OpenACD, then start an erl shell.  Ensure the sip_bot node and OpenACD node can reach either other.  Start cpxlog, then sib_bot_manager passing in the desired options.  The easiest way to do so is by copying tests/sip_bot_config_example.hrl, editing it as desired, then starting the sib_bot_manager using that file.
+
+Finally, use tests/sip_bot_manager_dialplan_example.xml as the base to configre the FreeSWITCH installation associated with the sip_bot node.  The sip_bot_manager will begin making calls.
+
+Much of this is explained (and makes more sense) in the two configuration files mentioned.
