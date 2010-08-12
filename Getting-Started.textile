@@ -5,6 +5,19 @@ To get started, you need to have the following things installed on your system:
 * Ruby/Rake
 * git - to fetch the OpenACD source
 
+h3. Building Erlang from source
+
+There's a good chance that your distro doesn't provide a modern erlang (12b5 is still very common). Unfortunately Erlang is still a somewhat obscure language so the packages don't get updated often. This is a problem because OpenACD depends on several fixes/features in more recent Erlang releases (the new releases are also quite a bit faster, especially on multicore hardware).
+
+Therefore, he's a crash course in building erlang from scratch:
+
+* Fetch the latest release from  "erlang.org":http://erlang.org/download.html
+* Untar it somewhere
+* Install the OpenSSL development headers (libssl-dev, openssl-devel or whatever the heck your distro names it)
+* Run `./configure` and check that it completes and doesn't complain about the 'crypto' application. You can ignore warnings about wx, odbc, jinterface, etc.
+* Run `make` and check it completes OK
+* Run `sudo make install`
+
 The software has been tested to work on Windows, but its currently not supported there.
 
 Once you've installed the dependancies, checkout the OpenACD repository somewhere. Then, cd into the OpenACD directory and run 'rake'. If compilation is successful you should see a success banner giving you some further instructions.
