@@ -1,4 +1,4 @@
 Welcome to the OpenACD wiki!
 
-* [[Overview]]
+* [[overview]]
 * [[Getting Started]]
