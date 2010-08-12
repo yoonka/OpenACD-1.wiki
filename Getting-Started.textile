@@ -13,7 +13,7 @@ Therefore, he's a crash course in building erlang from scratch:
 
 * Fetch the latest release from  "erlang.org":http://erlang.org/download.html
 * Untar it somewhere 
-* Install the OpenSSL development headers (libssl-dev, openssl-devel or whatever the heck your distro names it.  For CentOS 5 openssl is too old so do not install openssl-devel, instead install openssl from source. With default options openssl will install into /usr/local/ssl.  When following erlang's source installation instructions, add options "--enable-dynamic-ssl-lib --with-ssl=/usr/local/ssl" when erlang ./configure script.
+* Install the OpenSSL development headers (libssl-dev, openssl-devel or whatever the heck your distro names it.  For CentOS 5 openssl is too old so do not install openssl-devel, instead install openssl from source. Be sure of using the "./config shared", eg passing option "shared" (without dashes) to the ./config of openssl. (and after make install, run "ldconfig  /usr/local/ssl/lib64" or similar). With default options openssl will install into /usr/local/ssl.  When following erlang's source installation instructions, add options "--enable-dynamic-ssl-lib --with-ssl=/usr/local/ssl" when erlang ./configure script.
 * Run `./configure` and check that it completes and doesn't complain about the 'crypto' application. You can ignore warnings about wx, odbc, jinterface, etc. Ensure file lib/crypto/SKIP does *not* exist after this step, otherwise erlang will silently not install ssl support.
 * Run `make` and check it completes OK
 * Run `sudo make install`
