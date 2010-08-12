@@ -49,6 +49,24 @@ To send calls into an OpenACD queue from a FreeSWITCH dialplan, you can configur
 
 So if the call's destination number matches 5551234 the call is tagged as being for Brand 1, set to be put into a queue named 'MyQueue', allowed to leave a voicemail while waiting in queue (by pressing *), OpenACD is sent a message that the call is in IVR (in case you have a long IVR or you wish to track IVR abandonment), a sound file is played and then the call control is yielded to OpenACD. You'll need to change the erlang nodename to match your setup (obviously). Once the call hits the last step of the dialplan, its put in the queue 'MyQueue' (or, if that does not exist, the default queue), played music on hold and waits for an agent to be available.
 
+h3. Required Modules
+
+The following modules should be enabled in FreeSWITCH's modules.conf:
+
+* mod_logfile
+* mod_console
+* mod_event_socket (if you want to use fs_cli)
+* mod_erlang_event
+* mod_sofia
+* mod_commands
+* mod_dptools
+* mod_commands
+* mod_expr
+* mod_dialplan_xml
+* mod_say_en
+
+You should also enable (or leave enabled) any file format/codec interface modules you plan to use. One module you'll probably want to disable is mod_voicemail because it can interfere with registrations.
+
 h4. Agents
 
 Agents, when they login are allowed to select the telephone device they can be reached at. This includes SIP registrations, SIP URIs and PSTN numbers. If the agent select SIP registration and doesn't configure a registration name, it defaults to their login name. So an agent logging in as 'agent' would configure their phone to register to FreeSWITCH as 'agent' with the password their OpenACD account authenticates with. OpenACD computes the a1-hash and serves it to FreeSWITCH so the phone can share credentials with the agent. However, this means that the agent MUST log into the web interface on port 5050 BEFORE they register their phone, or the registration will fail.
