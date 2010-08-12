@@ -49,7 +49,7 @@ To send calls into an OpenACD queue from a FreeSWITCH dialplan, you can configur
 
 So if the call's destination number matches 5551234 the call is tagged as being for Brand 1, set to be put into a queue named 'MyQueue', allowed to leave a voicemail while waiting in queue (by pressing *), OpenACD is sent a message that the call is in IVR (in case you have a long IVR or you wish to track IVR abandonment), a sound file is played and then the call control is yielded to OpenACD. You'll need to change the erlang nodename to match your setup (obviously). Once the call hits the last step of the dialplan, its put in the queue 'MyQueue' (or, if that does not exist, the default queue), played music on hold and waits for an agent to be available.
 
-Be sure you add this to FreeSWITCH where it is not superseded by another dialplan.  FreeSWITCH loads files alphabetically, so conf/dialplan/default/00_openacd.xml should ensure it gets used.
+Be sure you add this to FreeSWITCH where it is not superseded by another dialplan.  FreeSWITCH loads files alphabetically, so conf/dialplan/public/00_openacd.xml should ensure it gets used.
 
 h3. Required Modules
 
