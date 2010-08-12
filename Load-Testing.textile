@@ -1,0 +1,22 @@
+Load testing is not exactly encouraged (its actively *discouraged* in the FreeSWITCH community because so many people do it badly), but since a common concern with ACD platforms is scalability, OpenACD provides some load testing frameworks. These are primarily designed for identifying bottlenecks and crashes that only occur under high load, but may be useful when evaluating the platform.
+
+The core module used for load testing OpenACD is 'dummy_callcenter', it is used to simulate inbound calls and to simulate agents receiving those calls.
+
+h3. No Media Testing
+
+No media testing is the simplest and it gives the clearest overview of the overhead of using OpenACD to route calls.
+
+To invoke from the shell, pass it some arguments like this:
+
+<code>
+dummy_callcenter:start([{call_frequency, {distribution, 1}}, {agents, 50},  {call_max_life, {distribution, 180}}]).
+</code>
+
+This means to start a dummy callcenter with a call frequency of about 1 per second, 50 agents and a call duration of about 3 minutes. For other options, see dummy_callcenter.erl.
+
+On my i7 macbook pro, this load generates 9 threads consuming < 10% cpu (out of 400% CPU, I believe).
+
+
+h3. Media Testing
+
+Micah wrote a framework for doing media testing with OpenACD, but he hasn't documented it yet. Maybe he'll put it here.
