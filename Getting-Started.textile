@@ -13,7 +13,7 @@ Therefore, he's a crash course in building erlang from scratch:
 
 * Fetch the latest release from  "erlang.org":http://erlang.org/download.html
 * Untar it somewhere 
-* Install the OpenSSL development headers (libssl-dev, openssl-devel or whatever the heck your distro names it.  For CentOS 5 openssl is too old so do not install openssl-devel, instead install openssl from source. Be sure of using the "./config shared", eg passing option "shared" (without dashes) to the ./config of openssl. (and after make install, run "ldconfig  /usr/local/ssl/lib64" or similar). With default options openssl will install into /usr/local/ssl.  When following erlang's source installation instructions, add options "--enable-dynamic-ssl-lib --with-ssl=/usr/local/ssl" when erlang ./configure script.
+* Install the OpenSSL development headers (libssl-dev, openssl-devel or whatever the heck your distro names it).  For CentOS 5 openssl is too old so do not install openssl-devel, instead install openssl from source. With default options openssl will install into /usr/local/ssl.  Please note to use "./config shared" before compiling openssl, or the needed shared libraries will not be compiled. Then, when following erlang's source installation instructions, add options "--enable-dynamic-ssl-lib --with-ssl=/usr/local/ssl" when erlang ./configure script.
 * Run `./configure` and check that it completes and doesn't complain about the 'crypto' application. You can ignore warnings about wx, odbc, jinterface, etc. Ensure file lib/crypto/SKIP does *not* exist after this step, otherwise erlang will silently not install ssl support.
 * Run `make` and check it completes OK
 * Run `sudo make install`
@@ -40,14 +40,14 @@ To send calls into an OpenACD queue from a FreeSWITCH dialplan, you can configur
     <action application="set" data="brand=1"/>
     <action application="set" data="queue=MyQueue"/>
     <action application="set" data="allow_voicemail=true"/>
-    <action application="erlang_sendmsg" data="freeswitch_media_manager testme@hostname inivr ${uuid}"/>
+    <action application="erlang_sendmsg" data="freeswitch_media_manager nodename@hostname inivr ${uuid}"/>
     <action application="playback" data="hello.wav"/>
-    <action application="erlang" data="freeswitch_media_manager:! testme@hostname"/>
+    <action application="erlang" data="freeswitch_media_manager:! nodename@hostname"/>
   </condition>
 </extension>
 </code></pre>
 
-So if the call's destination number matches 5551234 the call is tagged as being for Brand 1, set to be put into a queue named 'MyQueue', allowed to leave a voicemail while waiting in queue (by pressing *), OpenACD (which Erlang process is called "testme" by default, while the mod_erlang_event Erlang process is called "freeswitch" by default. So, it will be the freeswitch@yourhostname that will exchange messages with testme@yourhostname) is sent a message that the call is in IVR (in case you have a long IVR or you wish to track IVR abandonment), a sound file is played and then the call control is yielded to OpenACD. You'll need to change the erlang nodename to match your setup (obviously). Once the call hits the last step of the dialplan, its put in the queue 'MyQueue' (or, if that does not exist, the default queue), played music on hold and waits for an agent to be available.
+So if the call's destination number matches 5551234 the call is tagged as being for Brand 1, set to be put into a queue named 'MyQueue', allowed to leave a voicemail while waiting in queue (by pressing *), OpenACD is sent a message that the call is in IVR (in case you have a long IVR or you wish to track IVR abandonment), a sound file is played and then the call control is yielded to OpenACD. You'll need to change the erlang nodename to match your setup (obviously). Once the call hits the last step of the dialplan, its put in the queue 'MyQueue' (or, if that does not exist, the default queue), played music on hold and waits for an agent to be available.
 
 Be sure you add this to FreeSWITCH where it is not superseded by another dialplan.  FreeSWITCH loads files alphabetically, so conf/dialplan/public/00_openacd.xml should ensure it gets used.
 
