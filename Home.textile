@@ -4,3 +4,6 @@ Welcome to the OpenACD wiki!
 * [[getting started|Getting Started]]
 * [[load testing|Load Testing]]
 * [[screenshots|Screenshots]]
+
+For the Developer:
+* [[agent web api|Agent Web API]]
