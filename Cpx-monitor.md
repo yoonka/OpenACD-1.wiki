@@ -4,7 +4,9 @@ The module cpx_monitor is a centralized eventing module.  Other processes post d
 
 To subscribe to all events, from the subscribing process call:
 
+```erlang
  call either cpx_monitor:subscribe().
+```
 
 If you are only interested in certain events, use cpx_monitor:subscribe/1, passing in a fun that returns true or false; true to receive the event, false to not.  Note that the filters are evaluated in a separate process, so a poorly coded filter wlll only prevents events from being sent to that filter's subscriber.
 
