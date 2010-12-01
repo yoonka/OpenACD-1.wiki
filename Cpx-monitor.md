@@ -8,7 +8,18 @@ To subscribe to all events, from the subscribing process call:
 cpx_monitor:subscribe().
 ```
 
-If you are only interested in certain events, use cpx_monitor:subscribe/1, passing in a fun that returns true or false; true to receive the event, false to not.  Note that the filters are evaluated in a separate process, so a poorly coded filter wlll only prevents events from being sent to that filter's subscriber.
+If you are only interested in certain events, use cpx_monitor:subscribe/1, passing in a fun that returns true or false; true to receive the event, false to not.  Note that the filters are evaluated in a separate process, so a poorly coded filter wlll only prevents events from being sent to that filter's subscriber.  To get only info events:
+
+```erlang
+cpx_monitor:subscribe(fun(Event) ->
+  case Event of
+    {info, _Timestamp, _Details} ->
+      true;
+    _ ->
+      false
+  end
+end).
+```
 
 Unsubscribing is done by the process that subscribed thusly:
 
