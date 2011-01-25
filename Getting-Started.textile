@@ -2,7 +2,6 @@ To get started, you need to have the following things installed on your system:
 
 * Erlang (with crypto support) - The latest version is recommended, R13B01 is the minimum version suppported.
 * FreeSWITCH (with mod_erlang_event installed and enabled) "Install Guide.":http://wiki.freeswitch.org/wiki/Installation_Guide
-* Ruby/Rake
 * git - to fetch the OpenACD source
 
 h3. Building Erlang from source
@@ -26,7 +25,7 @@ Once you've installed the dependancies, checkout the OpenACD repository somewher
 If compilation is successful you can then:
   ./rel/openacd/bin/openacd console
 
-You'll then be in an erlang shell where you can evaluate code and issue commands. For now though, open a browser and browse to http://localhost:9999 or whatever the hostname/IP of the machine you're running OpenACD on is. You should be presented with a login box - use the credentials of administrator/Password123 as noted in the banner you got when you compiled OpenACD. From here, you can configure all aspects of the system.
+You'll then be in an erlang shell where you can evaluate code and issue commands. For now though, open a browser and browse to http://localhost:9999 or whatever the hostname/IP of the machine you're running OpenACD on is. You should be presented with a login box - use the credentials of administrator/Password123.
 
 h2. Configuring FreeSWITCH interoperability
 
