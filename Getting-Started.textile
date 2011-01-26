@@ -20,17 +20,17 @@ Therefore, he's a crash course in building erlang from scratch:
 The software has been tested to work on Windows, but its currently not supported there.
 
 Once you've installed the dependancies, checkout the OpenACD repository somewhere. Then, cd into the OpenACD directory and run:
-  ./rebar get-deps compile generate
+  <tt>./rebar get-deps compile generate</tt>
 
 If compilation is successful you can then:
-  ./rel/openacd/bin/openacd console
+  <tt>./rel/openacd/bin/openacd console</tt>
 
 You'll then be in an erlang shell where you can evaluate code and issue commands. For now though, open a browser and browse to http://localhost:9999 or whatever the hostname/IP of the machine you're running OpenACD on is. You should be presented with a login box - use the credentials of administrator/Password123.
 
 If you plan to be developing with openacd, re-generating a release every build is costly (and destructive to your database configuration). Instead, after running generate once, you can simply do
 
- ./rebar compile
- ./devboot
+ <tt>./rebar compile</tt><br/>
+ <tt>./devboot</tt>
 
 In general, we don't recommend you running the code directly from the place the release was generated, since re-generating a release is somewhat destructive, you should either install the release (copy rel/openacd somewhere else to run it) or use devboot.
 
