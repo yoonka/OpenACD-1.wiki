@@ -38,6 +38,35 @@ h2. Configuring FreeSWITCH interoperability
 
 One of the first things you'll likely want to do is configure FreeSWITCH interconnection (so calls can get into queue, agents can make outbound calls, etc). In the administration page, click the 'Media Types' tab at the top and select 'freeswitch_media_manager' from the sidebar. You can now configure the node name of the FreeSWITCH mod_erlang_event instance (it defaults to freeswitch@hostname where hostname is the name of the machine) and the dial string, which is the string used to dial external numbers (outbound calls, agents using a landline, etc). The dial string is described in the tooltip on the page and further information on it can be found on the "FreeSWITCH wiki.":http://wiki.freeswitch.org/wiki/Freeswitch_IVR_Originate
 
+h3. C-Node
+
+The default erlang_events.conf.xml is not likely to work with the default OpenACD configuration.  The problem points are the cookie used and the name type used.  Syncing these up is key to success.  Note the specifics below should only be used for testing; in production the cookie should not be something easily found on a wiki!
+
+h4. Setting FreeSWITCH to OpenACD's
+
+in {$install_dir}/conf/autoload_conf/erlang_event.conf.xml, set the folling parameters:
+
+<pre><code><param name="cookie" value="ClueCon"/>
+<param name="shortname" value="true"/></code></pre>
+
+when FreeSWITCH starts it's erlang node, it will be named something like:  freeswitch@domain.example.com, where domain.example.com is the domain setting of freeswitch.
+
+h4. Setting OpenACD to FreeSWITCH's
+
+If you haven't done a generate yet, you can edit rel/files/vm.args.  If you have done a generate, and don't want to regenerate, edit rel/openacd/etc/vm.args.
+
+Find and update the following lines:
+<pre><code>-name openacd@127.0.0.1
+-setcookie openacd</code></pre>
+
+And update them:
+<pre><code>-sname openacd
+-setcookie ClueCon</code></pre>
+
+Alternatively, you can use devboot and define them on the command line:
+
+<pre><code>./devboot -c ClueCon -s openacd</code></pre>
+
 h3. Dialplan
 
 To send calls into an OpenACD queue from a FreeSWITCH dialplan, you can configure an extension like the following:
