@@ -37,7 +37,7 @@ In general, we don't recommend you running the code directly from the place the 
 h2. Configuring FreeSWITCH interoperability
 
 First of all edit /usr/local/freeswitch/conf/autoload_configs/erlang_event.conf.xml (adjust FS config file position for your installation) so to have exactly:
-<pre>
+<pre><code>
 <configuration name="erlang_event.conf" description="Erlang Socket Client">
   <settings>
     <param name="listen-ip" value="0.0.0.0"/>
@@ -61,7 +61,7 @@ First of all edit /usr/local/freeswitch/conf/autoload_configs/erlang_event.conf.
     <!--<param name="compat-rel" value="12"/> -->
   </settings>
 </configuration>
-</pre>
+</code></pre>
 One of the first things you'll likely want to do is configure FreeSWITCH interconnection (so calls can get into queue, agents can make outbound calls, etc). In the administration page, click the 'Media Types' tab at the top and select 'freeswitch_media_manager' from the sidebar. You can now configure the node name of the FreeSWITCH mod_erlang_event instance (it defaults to freeswitch@hostname where hostname is the name of the machine) and the dial string, which is the string used to dial external numbers (outbound calls, agents using a landline, etc). The dial string is described in the tooltip on the page and further information on it can be found on the "FreeSWITCH wiki.":http://wiki.freeswitch.org/wiki/Freeswitch_IVR_Originate
 
 h3. C-Node
