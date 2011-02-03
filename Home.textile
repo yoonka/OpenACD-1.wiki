@@ -1,10 +1,11 @@
 Welcome to the OpenACD wiki!
 
-* [[overview|Overview]]
-* [[getting started|Getting Started]]
-* [[load testing|Load Testing]]
-* [[screenshots|Screenshots]]
+* [[Overview]]
+* [[Getting Started]]
+* [[Load Testing]]
+* [[Screenshots]]
 
 For the Developer:
 * [[agent web api|Agent Web API]]
 * [[cpx_monitor|Cpx Monitor]]
+* [[Miscellaneous]]
