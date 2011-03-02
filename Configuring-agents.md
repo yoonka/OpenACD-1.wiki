@@ -58,4 +58,6 @@ Security is the level of access the agent has.  "Agent" has only access to the a
 
 Skills is a list of what skills the agent has.  This list is merged with the list provided by the agent's profile.
 
+---
+
 Back to the [[Admin Manual]]
