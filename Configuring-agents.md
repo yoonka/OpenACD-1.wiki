@@ -2,17 +2,17 @@ The first tab in the Admin interface, Agents, controls system wide settings for 
 
 ## Agent Modules
 
-The first section, "ENABLESPICEINTEGRATION" should be ignored.  That feature has been depricated.
+The first section, "ENABLESPICEINTEGRATION" should be ignored.  That feature has been deprecated.
 
 Here you can load an agent file to quickly setup many agents.  An agent file is a list of tuples, each defining an agent.
 
 ## Release Codes
 
-When an agent wants to go released (take a break), they can choose any option you define here, as well as the ever present "Default".  The bias is either -1, 0, or 1 to represent costing money, neutral, or earning money respectively.  The bias is not displayed to agents, and is primarily useful to reports.
+When an agent wants to go released (take a break), they can choose any option you define here, as well as the ever present "Default".  The bias is either -1, 0, or 1 to represent costing money, neutral, or earning money respectively.  The bias is not displayed to agents, and is primarily useful for reporting.
 
 ## Agent Profiles
 
-An Agent Profile is a list of skills applied to each agent that is a memeber of the profile.
+An Agent Profile is a list of skills applied to each agent that is a member of the profile.
 
 There's always a default agent profile with an id of 0.
 
@@ -22,11 +22,11 @@ To edit a profile, click on its name from the list on the right.
 
 To remove a profile, select its name from the list on the right, then click the "-" button at the bottom.  You cannot remove the default profile.
 
-The name of a profile can be used in reporting, and is used to expand the [[Magic Skill]] '_profile' when applied to an agent.
+The name of a profile can be used in reporting, and is used to expand the [[Magic Skills]] '_profile' when applied to an agent.
 
 The id is used as a persistent reference for [[Agent Integration]] or reporting.  It cannot be changed after being set.
 
-Sort is used only for display in the list at the lef.
+Sort is used only for display in the list at the left.
 
 Skills is a list of skills that are applied to agents that are a member of the profile.
 
@@ -44,7 +44,7 @@ To delete an agent, select its name, then click on the "-" button on the bottom.
 
 There are 2 agents by default, "administrator" and "agent".  Both have a password of "Password123", and are members of the defualt agent profile.
 
-Login Name is synonymous with username.  It is also used to expand the [[Magic Skill]] '_agent'.
+Login Name is synonymous with username.  It is also used to expand the [[Magic Skills]] '_agent'.
 
 Last Integrated will have the timestamp of when the agent was updated by an external [[Integration Point]], on undefined if it's purely an internal agent.
 
