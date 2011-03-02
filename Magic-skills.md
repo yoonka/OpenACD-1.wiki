@@ -41,7 +41,7 @@ A magic skill either has some special meaning, or is expanded under certain circ
     <td>All</td>
     <td>_all</td>
     <td>Technically never</td>
-    <td>The all skill has special behavior, and thus isn't exactly expanded.  When assigned to an agent, that agent can service any media regardless of what skills that media requires.  They are also the preferred agent to route to if they are idle.  When assigned to a media, that media is serviceable by any agent regardless of agent skills.  This skill is primarily used in testing.</td>
+    <td>The all skill has special behavior, and thus isn't exactly expanded.  When assigned to an agent, that agent can service any media regardless of what skills that media requires.  They are also the preferred agent to route to if they are idle.  When assigned to a media, that media is serviceable by any agent regardless of agent skills.  This skill is primarily used in testing or as some form of 'last ditch' routing strategy.</td>
 </tr>
 </table>
 
