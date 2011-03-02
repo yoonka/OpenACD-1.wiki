@@ -74,7 +74,7 @@ The could not answer media with skills of:
 
 ## Skills
 
-Skills are not only static data, but some skills have special meaning.  For example, the "All" skill has already been mentioned as over-riding other skills.  These special skills are refered to  as [[Magic Skills]].
+Skills are not only static data, but some skills have special meaning.  For example, the "All" skill has already been mentioned as over-riding other skills.  These special skills are refered to  as [[Magic skills]].
 
 ---
 
