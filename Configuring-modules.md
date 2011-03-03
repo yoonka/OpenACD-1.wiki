@@ -1,4 +1,4 @@
-Much of OpenACD's flexibility comes from the modules it can load.  The modules range from [[Agent Connections]], [[Media Managers]] to [[CDR Replicaiton]].
+Much of OpenACD's flexibility comes from the modules it can load.  The modules range from [[Agent Connections]], [[Media Managers]] to [[CDR Replication]].
 
 Developers may want to look at the automatically generated documentation by running `./rebar doc` to understand some of these modules better, and possibly see how they could add their own.
 
