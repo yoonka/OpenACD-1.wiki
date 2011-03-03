@@ -1,8 +1,8 @@
-A Queue is where a media goes before it is answered.  To really know how to configure this section, read over [[How Routing Works]].
+A Queue is where a media goes before it is answered.  To really know how to configure this section, read over [[How routing works]].
 
 ## Queue Group
 
-A queue group is a set of skills and a recipe that is applied to each media placed in a queue that is a memeber of the group.
+A queue group is a set of skills and a recipe that is applied to each media placed in a queue that is a member of the group.
 
 To add a queue group, click the "+ Group" button at the bottom.
 
@@ -20,7 +20,7 @@ Recipe is the recipe that will be merged with the recipe of queues in the group.
 
 ## Queue
 
-There is always a default_queue.  Be default it assigns the skill "English" and "Node" with a recipe that removes the "Node" skill after 15 seconds.
+There is always a default_queue.  By default it assigns the skill "English" and "Node" with a recipe that removes the "Node" skill after 15 seconds.
 
 To add a queue, click on the "+" button on the bottom.
 
