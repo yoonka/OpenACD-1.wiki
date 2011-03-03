@@ -30,9 +30,9 @@ Group is which group the skill is a member of.
 
 Description is a brief explanation of what the skill is for.
 
-## [[Magic Skills]]
+## [[Magic skills]]
 
-Magic skills represent a skill with a variable meaning.  They automatically expand under certain conditions.  They cannot be changed.
+[[Magic skills]] represent a skill with a variable meaning.  They automatically expand under certain conditions.  They cannot be changed.
 
 ---
 
