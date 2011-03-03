@@ -1,6 +1,6 @@
 Cpx_supervisor is the module that supervisors the processes that supervisor the rest of the modules.  Editing these settings effects OpenACD as a whole.
 
-The same options presented in the management gui can also be set in the app.config file.  see <a href="https://github.com/Vagabond/OpenACD/blob/master/gen-cpx.config.sample">gen-cpx-config.sampele</a> for an indepth explanation of the options used in app.config.  If a setting is in app.config, it overrides what is set in the management gui.
+The same options presented in the management gui can also be set in the app.config file.  see <a href="https://github.com/Vagabond/OpenACD/blob/master/gen-cpx.config.sample">gen-cpx-config.sample</a> for an indepth explanation of the options used in app.config.  If a setting is in app.config, it overrides what is set in the management gui.
 
 The app.config file is useful as it is easier to share that file (and thus configuration) amoung multiple nodes in a cluster.  Editing settings here only modifies the settings on the one OpenACD instance.
 
@@ -50,7 +50,7 @@ If OpenACD cannot ring to an agent 3 times, they are set to released with a reas
 
 ## Plugin Directory
 
-If set, OpenACD will look in the specified directory for Erlang Applications to start after OpenACD has started proper.
+If set, OpenACD will look in the specified directory for Erlang Applications to start after OpenACD has started.
 
 ---
 
