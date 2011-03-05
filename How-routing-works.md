@@ -1,6 +1,6 @@
 OpenACD uses a pure skill based routing engine with a priority queue and parallel call delivery system.  While it is very powerful and flexible, it also makes it difficult to grasp without some background.
 
-## Glossery
+## Glossary
 
 * media: A call, email, voicemail, or other form of communication seeking to reach an agent.
 * agent: A tech, customer service, or other personnel whose primary job is to interface with a contact.
@@ -17,7 +17,7 @@ OpenACD does not use a single queue, however, which means there's the question o
 
 ### Recipe
 
-A recipe is a list of reciepe steps.  A reciepe step is a list of actions to perform on a queue'd media and what conditions to perform those actions under.
+A recipe is a list of recipe steps.  A recipe step is a list of actions to perform on a queue'd media and what conditions to perform those actions under.
 
 A recipe step can run once, or run many times.  If a recipe step is set to run once, after the step actions are performed, it is removed from the recipe for that media.  If it is set to run many, each time the conditions are met, the actoins will perform each time the conditions are evaluated.
 
