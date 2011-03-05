@@ -19,7 +19,7 @@ OpenACD does not use a single queue, however, which means there's the question o
 
 A recipe is a list of recipe steps.  A recipe step is a list of actions to perform on a queue'd media and what conditions to perform those actions under.
 
-A recipe step can run once, or run many times.  If a recipe step is set to run once, after the step actions are performed, it is removed from the recipe for that media.  If it is set to run many, each time the conditions are met, the actoins will perform each time the conditions are evaluated.
+A recipe step can run once, or run many times.  If a recipe step is set to run once, after the step actions are performed, it is removed from the recipe for that media.  If it is set to run many, each time the conditions are met, the actions will perform each time the conditions are evaluated.
 
 The conditions are evaluated once a second.
 
