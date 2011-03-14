@@ -11,3 +11,4 @@ For the Developer:
 * [[agent web api|Agent Web API]]
 * [[cpx_monitor|Cpx Monitor]]
 * [[Miscellaneous]]
+* [[Building RPM]]
