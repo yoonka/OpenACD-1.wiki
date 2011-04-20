@@ -28,3 +28,5 @@ On the sip_bot node, build OpenACD, then start an erl shell.  Ensure the sip_bot
 Finally, use tests/sip_bot_manager_dialplan_example.xml as the base to configre the FreeSWITCH installation associated with the sip_bot node.  The sip_bot_manager will begin making calls.
 
 Much of this is explained (and makes more sense) in the two configuration files mentioned.
+
+For a run down of the absurd number of options available to set this up, check out [[Configuring a Robot Callcenter]].
