@@ -351,7 +351,7 @@ Starting sip bot manager:
 
     sipbot$ ./rebar compile
     sipbot$ ./devboot -s sipbot -nb
-    (sipbot@sipbot)1>sip_bot_manager:start_app('freeswitch@sipbot', {file, "path/to/sip_bot_config.hrl"}).
+    (sipbot@sipbot)1>sip_bot_manager:start_app('freeswitch@sipbot', "path/to/sip_bot_config.hrl").
 
 Telling the sip bot manager to dial a number:
 
