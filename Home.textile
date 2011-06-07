@@ -9,6 +9,7 @@ Welcome to the OpenACD wiki!
 
 For the Developer:
 * [[agent web api|Agent Web API]]
+* [[agent web widget|Agent Web Widget]]
 * [[cpx_monitor|Cpx Monitor]]
 * [[Miscellaneous]]
 * [[Building RPM]]
