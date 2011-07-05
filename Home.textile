@@ -13,3 +13,4 @@ For the Developer:
 * [[cpx_monitor|Cpx Monitor]]
 * [[Miscellaneous]]
 * [[Building RPM]]
+* [[Creating a Plugin]]
