@@ -19,7 +19,7 @@ The following is a very simple page:
     </head>
     <body>
     Just some text.
-    <script type="text/javascript" src="/widget.js"></script>
+    <script type="text/javascript" src="http://openacd.example.com:5050/widget.js"></script>
     <script type="text/javascript">
         var acdConnection = OpenACD.loadWidget('http://openacd.example.com:5050', 'iframeId');
     </script>
