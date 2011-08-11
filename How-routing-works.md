@@ -45,6 +45,8 @@ For the actions to be performed, every condition must be met.  OpenACD is able t
 * Day of week:  The week starts on sunday as 0.
 * Media Type:  voice, email, voicemail, or any future type.
 * Client's Queued:  How many other media in this queue share a client with this media.
+* Caller Id:  The id (phone number in the case of voice, email address for emails) portion of the media's caller identifier.  This can be a regular expression; do not enclose it with slashes.
+* Caller Name:  The name portion of the media's caller id.  This can also be a regular expression; do not enclose it with slashes.
 
 ## Agent Manager
 
