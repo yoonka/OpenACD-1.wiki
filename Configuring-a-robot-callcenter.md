@@ -1,13 +1,12 @@
-OpenACD strives to be testable.  Somethings that means building up mocks, dummies, and robots.
+OpenACD strives to be testable.  Sometimes that means building up mocks, dummies, and robots.
 
 Most of these modules have thier options set on start up using a proplist; a list of keys with the value:
-```erlang
-[
-  {key1, value1},
-  {key2, value2},
-  boolean_key
-]
-```
+
+    [
+      {key1, value1},
+      {key2, value2},
+      boolean_key
+    ]
 
 Note how 'boolean_key' seems to break the pattern.  Options like that are on or off, depending on if that key is present; there is no need to actually set a value for them.
 
