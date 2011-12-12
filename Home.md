@@ -11,6 +11,7 @@ For the Developer:
 
 * [[agent web widget|Agent Web Widget]]
 * [[cpx_monitor|Cpx Monitor]]
+* [[CDR and Agent States]]
 * [[Miscellaneous]]
 * [[Building RPM]]
 * [[Creating a Plugin]]
