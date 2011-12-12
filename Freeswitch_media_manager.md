@@ -20,6 +20,9 @@ Normally an agent will register to the FreeSWITCH instance that is paired with t
 
 If checked, freeswitch will forward sip authorization requests it can't handle to OpenACD, which will use it's internal agent database to determine if the agent should be allowed to register or not.  The up side is few agent logins to manage.  The downside is the agent must log into OpenACD before registering their phone.
 
+# Future Improvements
+
+* Maybe move to its own plugin?
 ---
 
 Back to [[Configuring Modules]]
