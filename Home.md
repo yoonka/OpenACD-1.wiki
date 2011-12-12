@@ -8,6 +8,7 @@ Welcome to the OpenACD wiki!
 * [[Agent Manual]]
 
 For the Developer:
+
 * [[agent web widget|Agent Web Widget]]
 * [[cpx_monitor|Cpx Monitor]]
 * [[Miscellaneous]]
