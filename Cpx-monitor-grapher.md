@@ -12,3 +12,5 @@ Rrd directory is the directory the round-robin databases are stored in; it defau
 
 * Move module to its own plugin
 * Use records generated from protobufs for agent events instead of cpx_monitor generated proplists.
+
+Back to [[Configuring Modules]]
