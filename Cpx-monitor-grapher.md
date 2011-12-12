@@ -1,4 +1,6 @@
-This is an experimental module that has not been maintained.  The documentation and implementation is here for historical and example purposes only.
+Subscribes to agent events and stores trend data in a round-robin database for graphing.
+
+*Warning* This is an experimental module that has not been maintained.  The documentation and implementation is here for historical and example purposes only.
 
 # Description
 
