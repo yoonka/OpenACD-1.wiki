@@ -1,4 +1,4 @@
-OpenACD generates CDR and Agent State changes at a prodigious rate.  Since OpenACD's primary task is to route calls, and everyone wants the data sliced a bit differently, OpenACD simply throws them to the world to be handled.  The best way to get events is through (OACD Hop)[https://github.com/OpenACD/oacd_hop].  The (Event Feed)[https://github.com/OpenACD/oacd_hop/wiki/Event-feed] article gives a very brief overview, but does not state when event happen, or the logic behind them.
+OpenACD generates CDR and Agent State changes at a prodigious rate.  Since OpenACD's primary task is to route calls, and everyone wants the data sliced a bit differently, OpenACD simply throws them to the world to be handled.  The best way to get events is through [OACD Hop](https://github.com/OpenACD/oacd_hop).  The [Event Feed](https://github.com/OpenACD/oacd_hop/wiki/Event-feed) article gives a very brief overview, but does not state when event happen, or the logic behind them.
 
 There are 4 event types:  CDR Raw (cdr_raw), CDR Records (cdr_rec), Agent State Changes (agent_state), and Agent Profile Changes (agent_profile_change).
 
