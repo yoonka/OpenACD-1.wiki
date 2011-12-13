@@ -4,7 +4,7 @@ To get started, you need to have the following things installed on your system:
 * FreeSWITCH (with mod_erlang_event installed and enabled) "Install Guide.":http://wiki.freeswitch.org/wiki/Installation_Guide
 * git - to fetch the OpenACD source
 
-h3. Building Erlang from source
+# Building Erlang from source
 
 There's a good chance that your distro doesn't provide a modern erlang (12b5 is still very common). Unfortunately Erlang is still a somewhat obscure language so the packages don't get updated often. This is a problem because OpenACD depends on several fixes/features in more recent Erlang releases (the new releases are also quite a bit faster, especially on multicore hardware).
 
@@ -35,15 +35,15 @@ In general, we don't recommend you running the code directly from the place the 
 
 Note you can also now [[create an rpm|Building RPM]] to make installing to a production server easier.
 
-h2. Configuring FreeSWITCH interoperability
+# Configuring FreeSWITCH interoperability
 
 One of the first things you'll likely want to do is configure FreeSWITCH interconnection (so calls can get into queue, agents can make outbound calls, etc). In the administration page, click the 'Media Types' tab at the top and select 'freeswitch_media_manager' from the sidebar. You can now configure the node name of the FreeSWITCH mod_erlang_event instance (it defaults to freeswitch@hostname where hostname is the name of the machine) and the dial string, which is the string used to dial external numbers (outbound calls, agents using a landline, etc). The dial string is described in the tooltip on the page and further information on it can be found on the "FreeSWITCH wiki.":http://wiki.freeswitch.org/wiki/Freeswitch_IVR_Originate
 
-h3. C-Node
+# C-Node
 
 The default erlang_events.conf.xml is not likely to work with the default OpenACD configuration.  The problem points are the cookie used and the name type used.  Syncing these up is key to success.  Note the specifics below should only be used for testing; in production the cookie should not be something easily found on a wiki!
 
-h4. Setting FreeSWITCH to OpenACD's
+## Setting FreeSWITCH to OpenACD's
 
 in {$install_dir}/conf/autoload_conf/erlang_event.conf.xml, set the folling parameters:
 
@@ -52,7 +52,7 @@ in {$install_dir}/conf/autoload_conf/erlang_event.conf.xml, set the folling para
 
 when FreeSWITCH starts it's erlang node, it will be named something like:  freeswitch@domain.example.com, where domain.example.com is the domain setting of freeswitch.
 
-h4. Setting OpenACD to FreeSWITCH's
+## Setting OpenACD to FreeSWITCH's
 
 If you haven't done a generate yet, you can edit rel/files/vm.args.  If you have done a generate, and don't want to regenerate, edit rel/openacd/etc/vm.args.
 
@@ -68,7 +68,7 @@ Alternatively, you can use devboot and define them on the command line:
 
 <pre><code>./devboot -c ClueCon -s openacd</code></pre>
 
-h3. Dialplan
+# Dialplan
 
 To send calls into an OpenACD queue from a FreeSWITCH dialplan, you can configure an extension like the following:
 
@@ -91,7 +91,7 @@ So if the call's destination number matches 5551234 the call is tagged as being 
 
 Be sure you add this to FreeSWITCH where it is not superseded by another dialplan.  FreeSWITCH loads files alphabetically, so conf/dialplan/public/00_openacd.xml should ensure it gets used.
 
-h3. Required Modules
+# Required Modules
 
 The following modules should be enabled in FreeSWITCH's modules.conf:
 
@@ -111,7 +111,7 @@ The following modules should be enabled in FreeSWITCH's modules.conf:
 
 You should also enable (or leave enabled) any file format/codec interface modules you plan to use. One module you'll probably want to disable is mod_voicemail because it can interfere with registrations.
 
-h4. Agents
+## Agents
 
 Agents, when they login are allowed to select the telephone device they can be reached at. This includes SIP registrations, SIP URIs and PSTN numbers. If the agent select SIP registration and doesn't configure a registration name, it defaults to their login name. So an agent logging in as 'agent' would configure their phone to register to FreeSWITCH as 'agent' with the password their OpenACD account authenticates with. OpenACD computes the a1-hash and serves it to FreeSWITCH so the phone can share credentials with the agent. However, this means that the agent MUST log into the web interface on port 5050 BEFORE they register their phone, or the registration will fail.
 
