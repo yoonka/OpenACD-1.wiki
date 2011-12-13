@@ -1,8 +1,10 @@
 OpenACD generates CDR and Agent State changes at a prodigious rate.  Since OpenACD's primary task is to route calls, and everyone wants the data sliced a bit differently, OpenACD simply throws them to the world to be handled.  The best way to get events is through [OACD Hop](https://github.com/OpenACD/oacd_hop).  The [Event Feed](https://github.com/OpenACD/oacd_hop/wiki/Event-feed) article gives a very brief overview, but does not state when event happen, or the logic behind them.
 
+# Event Types
+
 There are 4 event types:  CDR Raw (cdr_raw), CDR Records (cdr_rec), Agent State Changes (agent_state), and Agent Profile Changes (agent_profile_change).
 
-# CDR Raw
+## CDR Raw
 
 A CDR Raw is a single description of a cdr transaction type for a media.  A cdr transaction is basically a state change for media.  Each CDR raw states the media id it is for (call_id on the protobuf), it's particular type, when it started, if and when it has ended, which other types it has ended, and any other details that may be pertinent.
 
@@ -52,11 +54,11 @@ A media can have several transactions open at once which are terminated independ
 <tr><td>Media custom</td><td>Other Media Customs</td><td>media_custom_name, media_custom_terminated, Any extension</td><td>When a media needs to have certain additional transactions tracked, it uses this set.</td></tr>
 </table>
 
-# CDR Record
+## CDR Record
 
 A CDR Record occurs only after a media is fully completed.  There is exactly one CDR Record per media.  It contains the final call record, all the CDR Raw entries as completed, and a summary of the raw data.  A summary totals the amount of time a call was inqueue, ringing, oncall, and wrapup.  Also, it breaks down the times by which queue in the case of inqueue, or which agent in case of ringing, oncall, and wrapup.
 
-# Agent State Changes
+## Agent State Changes
 
 An agent state change is when an agent (or agent channel in the case of version 2) moves from one state to another, such as ringing to oncall.  They always come in pairs:  which state ended having the start and end times, and which start began having only a start time.
 
@@ -86,7 +88,34 @@ A * denotes a state that exists in version 2 only.
 <tr><td>Wrapup</td><td>Oncall</td><td>call_record</td><td>&nbsp;</td></tr>
 </table>
 
-# Agent Profile Change
+## Agent Profile Change
 
 The importance of an agent changing profile is only the skills they have.  No medias are terminate or started.  Thus, the profile change message is simply informative.
 
+# CDR's and [[cpx_monitor|Cpx-monitor]]
+
+Internally, cpx_monitor is used to propagate the raw version of four above events.  [OACD Hop](https://github.com/OpenACD/oacd_hop) subscribes to [[cpx_monitor|Cpx-monitor]] feed and transforms them into the defined protobufs.  If one were to use the raw feed, the events would look different.
+
+The events are all info, with no set nor drop events.  A filter function could be as follows:
+
+    -spec(filter/1 :: CpxMonitorInfo :: tuple()) -> 'process' | 'ignore').
+    filter({cpx_monitor_event, {info, _Time, {agent_state, Astate}}}) ->
+        process;
+    filter({cpx_monitor_event, {info, _Time, {cdr_raw, CdrRaw}}}) ->
+        process;
+    filter({cpx_monitor_event, {info, _Time, {cdr_rec, CdrRec}}}) ->
+        process;
+    filter({cpx_monitor_event, {info, _Time, {agent_profile, AProf}}}) ->
+        process;
+    filter(_) ->
+        ignore.
+
+Astate is an `#agent_state{}` found in `include/agent.hrl`, denotes an agent or agent channel has changed state.  The statedata field will change depending on the value in the state field.
+
+AProf is an `#agent_profile_change{}' found in `include/agent.hrl`.  This is the same as the associated protobuf.
+
+CdrRaw is a `#cdr_raw{}` found in `include/call.hrl`.  The eventdata field changes structure depending on the event.
+
+CdrRec is a `#cdr_rec{}` found in `include/call.hrl`.  The only time it is sent through cpx_monitor is when it is completed.
+
+On all the records, the `nodes` field can be ignored.  This is an relic from an earlier design.
