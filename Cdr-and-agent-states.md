@@ -21,7 +21,7 @@ A media can have several transactions open at once which are terminated independ
 
 <tr><td>Ringing</td><td>&nbsp;</td><td>agent</td><td>When the media is ringing to an agent, this transaction starts.</td></tr>
 
-<tr><td>Precall</td><td>&nbps;</td><td>client</td><td>When an agent is started an outgoing call, this transaction starts</td></tr>
+<tr><td>Precall</td><td>&nbsp;</td><td>client</td><td>When an agent is started an outgoing call, this transaction starts</td></tr>
 
 <tr><td>Oncall</td><td>ringing, inqueue, precall, dialoutgoing</td><td>agent</td><td>When an agent answers a call after ringing, this transaction occurs.</td></tr>
 
