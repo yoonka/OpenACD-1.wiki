@@ -51,3 +51,42 @@ A media can have several transactions open at once which are terminated independ
 
 <tr><td>Media custom</td><td>Other Media Customs</td><td>media_custom_name, media_custom_terminated, Any extension</td><td>When a media needs to have certain additional transactions tracked, it uses this set.</td></tr>
 </table>
+
+# CDR Record
+
+A CDR Record occurs only after a media is fully completed.  There is exactly one CDR Record per media.  It contains the final call record, all the CDR Raw entries as completed, and a summary of the raw data.  A summary totals the amount of time a call was inqueue, ringing, oncall, and wrapup.  Also, it breaks down the times by which queue in the case of inqueue, or which agent in case of ringing, oncall, and wrapup.
+
+# Agent State Changes
+
+An agent state change is when an agent (or agent channel in the case of version 2) moves from one state to another, such as ringing to oncall.  They always come in pairs:  which state ended having the start and end times, and which start began having only a start time.
+
+With the introduction of multi-channel in version 2, agent state changes are split into agent state changes and agent channel state changes.  In version 2, an agent can be idle or released.  Agent channels take on the states of ringing, oncall, wrapup, etc.
+
+If a statechange is due to an agent logging in or out, the appropriate field is set to true.
+
+A * denotes a state that exists in version 2 only.
+
+<table>
+<tr><th>State</th><th>Usually ends</th><th>Other fields</th><th>Notes</th></tr>
+
+<tr><td>Prelogin</td><td>Nothing</td><td>is_login, skills, profile</td><td>Likey on to exist as an ended state</td></tr>
+
+<tr><td>Idle</td><td>Wrapup, Precall, Ringing, Released</td><td>None</td><td>Denotes an agent is waiting for a new media.</td></tr>
+
+<tr><td>Ringing</td><td>Idle, *Prering, Wrapup</td><td>call_record</td><td>In version 2, an agent goes to prering while waiting for a media to start an endpoint ringing.</td></tr>
+
+<tr><td>Precall</td><td>Idle, Ringing, Wrapup</td><td>client_record</td><td>A preperation state for making an outbound media.</td></tr>
+
+<tr><td>Oncall</td><td>Ringing, Precall</td><td>call_record</td><td>&nbsp;</td></tr>
+
+<tr><td>Outgoing</td><td>Precall</td><td>call_record</td><td>This state is being phased out in favor of just oncall.  Call records already have a direction property, so this state is simply redundant.</td></tr>
+
+<tr><td>Released</td><td>Idle, Wrapup, Released</td><td>released</td><td>This is sent only when an agent actually goes released, rather than when they requested it.</td></tr>
+
+<tr><td>Wrapup</td><td>Oncall</td><td>call_record</td><td>&nbsp;</td></tr>
+</table>
+
+# Agent Profile Change
+
+The importance of an agent changing profile is only the skills they have.  No medias are terminate or started.  Thus, the profile change message is simply informative.
+
