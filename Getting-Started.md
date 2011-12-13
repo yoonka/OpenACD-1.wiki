@@ -106,6 +106,8 @@ The following modules should be enabled in FreeSWITCH's modules.conf:
 * mod_expr
 * mod_dialplan_xml
 * mod_say_en
+* mod_conference (if you plan to use conference/warm transfer)
+* mod_rtmp (if you pan to use the embedded flash phone in the agent ui)
 
 You should also enable (or leave enabled) any file format/codec interface modules you plan to use. One module you'll probably want to disable is mod_voicemail because it can interfere with registrations.
 
