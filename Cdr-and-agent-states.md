@@ -112,7 +112,7 @@ The events are all info, with no set nor drop events.  A filter function could b
 
 Astate is an `#agent_state{}` found in `include/agent.hrl`, denotes an agent or agent channel has changed state.  The statedata field will change depending on the value in the state field.
 
-AProf is an `#agent_profile_change{}' found in `include/agent.hrl`.  This is the same as the associated protobuf.
+AProf is an `#agent_profile_change{}` found in `include/agent.hrl`.  This is the same as the associated protobuf.
 
 CdrRaw is a `#cdr_raw{}` found in `include/call.hrl`.  The eventdata field changes structure depending on the event.
 
