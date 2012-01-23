@@ -6,6 +6,7 @@ Welcome to the OpenACD wiki!
 * [[Screenshots]]
 * [[Admin manual]]
 * [[Agent Manual]]
+* [[Agent UI for Version 2]]
 
 For the Developer:
 
