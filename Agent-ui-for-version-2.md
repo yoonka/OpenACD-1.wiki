@@ -1,6 +1,6 @@
 With the introduction of multi-channel support in OpenACDv2, the built-in UI for agents has undergone some changes.  Some bits still aren't fully functionional, but the core ability to answer, hangup, and wrapup media is there.
 
-== UI Changes ==
+## UI Changes
 
 The login screen has the endpoint information removed.  This is data that is pull from the database, but can be overridden by the agent.
 
@@ -23,7 +23,7 @@ As there is currently no UI for editing agent endpoints, the endpoints for an ag
 
 When an agent is handling a media, the UI is split into two portions:  media specific controls on the left, media agnostic controls on the right.
 
-== Backend Explainations ==
+## Backend Explainations
 
 If an agent can answer a media is dependent on 3 factors:  the skills needed, the endpoint needed, and the media type (channel) needed.  Skills have not changed between version 1 and 2.
 
