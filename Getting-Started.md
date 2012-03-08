@@ -1,7 +1,7 @@
 To get started, you need to have the following things installed on your system:
 
 * Erlang (with crypto support) - The latest version is recommended, R13B04 is the minimum version suppported.
-* FreeSWITCH (with mod_erlang_event installed and enabled) "Install Guide.":http://wiki.freeswitch.org/wiki/Installation_Guide
+* FreeSWITCH (with mod_erlang_event installed and enabled) [Install Guide.](http://wiki.freeswitch.org/wiki/Installation_Guide)
 * git - to fetch the OpenACD source
 
 # Building Erlang from source
@@ -10,8 +10,8 @@ There's a good chance that your distro doesn't provide a modern erlang (12b5 is 
 
 Therefore, here's a crash course in building erlang from scratch:
 
-* 'git' the erlang repository at https://github.com/erlang/otp, usually just "git clone https://github.com/erlang/otp.git"
-* Install the OpenSSL development headers (libssl-dev, openssl-devel or whatever the heck your distro names it).  For CentOS 5 openssl is too old so do not install openssl-devel, instead install openssl from source. With default options openssl will install into /usr/local/ssl.  Please note to use "./config shared" before compiling openssl, or the needed shared libraries will not be compiled. Then, when following erlang's source installation instructions, add options "--enable-dynamic-ssl-lib --with-ssl=/usr/local/ssl" when erlang ./configure script.
+* 'git' the erlang repository at https://github.com/erlang/otp, usually just `git clone https://github.com/erlang/otp.git`
+* Install the OpenSSL development headers (libssl-dev, openssl-devel or whatever the heck your distro names it).  For CentOS 5 openssl is too old so do not install openssl-devel, instead install openssl from source. With default options openssl will install into /usr/local/ssl.  Please note to use `./config shared` before compiling openssl, or the needed shared libraries will not be compiled. Then, when following erlang's source installation instructions, add options `--enable-dynamic-ssl-lib --with-ssl=/usr/local/ssl` when erlang `./configure` script.
 * Run `./configure --enable-dynamic-ssl-lib` and check that it completes and doesn't complain about the 'crypto' application. You can ignore warnings about wx, odbc, jinterface, etc. Ensure file lib/crypto/SKIP does *not* exist after this step, otherwise erlang will silently not install ssl support.
 * Run `make` and check it completes OK
 * Run `sudo make install`
@@ -19,17 +19,19 @@ Therefore, here's a crash course in building erlang from scratch:
 The software has been tested to work on Windows, but its currently not supported there.
 
 Once you've installed the dependancies, checkout the OpenACD repository somewhere. Then, cd into the OpenACD directory and run:
-  <tt>./rebar get-deps compile generate</tt>
+
+    ./rebar get-deps compile generate
 
 If compilation is successful you can then:
-  <tt>./rel/openacd/bin/openacd console</tt>
+
+    ./rel/openacd/bin/openacd console
 
 You'll then be in an erlang shell where you can evaluate code and issue commands. For now though, open a browser and browse to http://localhost:9999 or whatever the hostname/IP of the machine you're running OpenACD on is. You should be presented with a login box - use the credentials of administrator/Password123.
 
 If you plan to be developing with openacd, re-generating a release every build is costly (and destructive to your database configuration). Instead, after running generate once, you can simply do
 
- <tt>./rebar compile</tt><br/>
- <tt>./devboot</tt>
+    ./rebar compile
+    ./devboot
 
 In general, we don't recommend you running the code directly from the place the release was generated, since re-generating a release is somewhat destructive, you should either install the release (copy rel/openacd somewhere else to run it) or use devboot.
 
@@ -37,7 +39,7 @@ Note you can also now [[create an rpm|Building RPM]] to make installing to a pro
 
 # Configuring FreeSWITCH interoperability
 
-One of the first things you'll likely want to do is configure FreeSWITCH interconnection (so calls can get into queue, agents can make outbound calls, etc). In the administration page, click the 'Media Types' tab at the top and select 'freeswitch_media_manager' from the sidebar. You can now configure the node name of the FreeSWITCH mod_erlang_event instance (it defaults to freeswitch@hostname where hostname is the name of the machine) and the dial string, which is the string used to dial external numbers (outbound calls, agents using a landline, etc). The dial string is described in the tooltip on the page and further information on it can be found on the "FreeSWITCH wiki.":http://wiki.freeswitch.org/wiki/Freeswitch_IVR_Originate
+One of the first things you'll likely want to do is configure FreeSWITCH interconnection (so calls can get into queue, agents can make outbound calls, etc). In the administration page, click the 'Media Types' tab at the top and select 'freeswitch_media_manager' from the sidebar. You can now configure the node name of the FreeSWITCH mod_erlang_event instance (it defaults to `freeswitch@hostname` where hostname is the name of the machine) and the dial string, which is the string used to dial external numbers (outbound calls, agents using a landline, etc). The dial string is described in the tooltip on the page and further information on it can be found on the [FreeSWITCH wiki.](http://wiki.freeswitch.org/wiki/Freeswitch_IVR_Originate)
 
 # C-Node
 
@@ -45,47 +47,47 @@ The default erlang_events.conf.xml is not likely to work with the default OpenAC
 
 ## Setting FreeSWITCH to OpenACD's
 
-in {$install_dir}/conf/autoload_conf/erlang_event.conf.xml, set the folling parameters:
+in `{$install_dir}/conf/autoload_conf/erlang_event.conf.xml`, set the folling parameters:
 
-<pre><code><param name="cookie" value="ClueCon"/>
-<param name="shortname" value="true"/></code></pre>
+    <param name="cookie" value="ClueCon"/>
+    <param name="shortname" value="true"/>
 
-when FreeSWITCH starts it's erlang node, it will be named something like:  freeswitch@domain.example.com, where domain.example.com is the domain setting of freeswitch.
+when FreeSWITCH starts it's erlang node, it will be named something like: `freeswitch@domain.example.com`, where `domain.example.com` is the domain setting of freeswitch.
 
 ## Setting OpenACD to FreeSWITCH's
 
-If you haven't done a generate yet, you can edit rel/files/vm.args.  If you have done a generate, and don't want to regenerate, edit rel/openacd/etc/vm.args.
+If you haven't done a generate yet, you can edit `rel/files/vm.args`.  If you have done a generate, and don't want to regenerate, edit `rel/openacd/etc/vm.args`.
 
 Find and update the following lines:
-<pre><code>-name openacd@127.0.0.1
--setcookie openacd</code></pre>
+
+    -name openacd@127.0.0.1
+    -setcookie openacd
 
 And update them:
-<pre><code>-sname openacd
--setcookie ClueCon</code></pre>
+
+    -sname openacd
+    -setcookie ClueCon
 
 Alternatively, you can use devboot and define them on the command line:
 
-<pre><code>./devboot -c ClueCon -s openacd</code></pre>
+    ./devboot -c ClueCon -s openacd
 
 # Dialplan
 
 To send calls into an OpenACD queue from a FreeSWITCH dialplan, you can configure an extension like the following:
 
-<pre><code>
-<extension name="My Client's Extension">
-  <condition field="destination_number" expression="^5551234$">
-    <action application="answer"/>
-    <action application="set" data="domain_name=$${domain}"/>
-    <action application="set" data="brand=1"/>
-    <action application="set" data="queue=MyQueue"/>
-    <action application="set" data="allow_voicemail=true"/>
-    <action application="erlang_sendmsg" data="freeswitch_media_manager nodename@hostname inivr ${uuid}"/>
-    <action application="playback" data="hello.wav"/>
-    <action application="erlang" data="freeswitch_media_manager:! nodename@hostname"/>
-  </condition>
-</extension>
-</code></pre>
+    <extension name="My Client's Extension">
+      <condition field="destination_number" expression="^5551234$">
+        <action application="answer"/>
+        <action application="set" data="domain_name=$${domain}"/>
+        <action application="set" data="brand=1"/>
+        <action application="set" data="queue=MyQueue"/>
+        <action application="set" data="allow_voicemail=true"/>
+        <action application="erlang_sendmsg" data="freeswitch_media_manager nodename@hostname inivr ${uuid}"/>
+        <action application="playback" data="hello.wav"/>
+        <action application="erlang" data="freeswitch_media_manager:! nodename@hostname"/>
+      </condition>
+    </extension>
 
 So if the call's destination number matches 5551234 the call is tagged as being for Brand 1, set to be put into a queue named 'MyQueue', allowed to leave a voicemail while waiting in queue (by pressing *), OpenACD is sent a message that the call is in IVR (in case you have a long IVR or you wish to track IVR abandonment), a sound file is played and then the call control is yielded to OpenACD. You'll need to change the erlang nodename to match your setup (obviously). Once the call hits the last step of the dialplan, its put in the queue 'MyQueue' (or, if that does not exist, the default queue), played music on hold and waits for an agent to be available.
 
