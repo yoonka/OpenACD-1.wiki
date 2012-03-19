@@ -10,6 +10,7 @@ Welcome to the OpenACD wiki!
 
 For the Developer:
 
+* [Online API Documentation](http://OpenACD.github.com/OpenACD/)
 * [[agent web widget|Agent Web Widget]]
 * [[cpx_monitor|Cpx Monitor]]
 * [[CDR and Agent States]]
