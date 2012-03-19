@@ -31,11 +31,11 @@ The endpoint is the module used for representing the media by OpenACD.  freeswit
 
 Each media has a channel.  A channel can block other channels.  The default blocking scheme is as follows:
 
-dummy - none:  does block any channel ever.
-voice - all:  The agent is not available for any channel until the media ends wrapup.
-visual - all:  Same as above.
-slow_text - self:  The agent can ony be in one slow_text at a time, no other medias are blocked.
-fast_text - others:  The agent can only receive other fast_text.
+* dummy - none:  does block any channel ever.
+* voice - all:  The agent is not available for any channel until the media ends wrapup.
+* visual - all:  Same as above.
+* slow_text - self:  The agent can ony be in one slow_text at a time, no other medias are blocked.
+* fast_text - others:  The agent can only receive other fast_text.
 
 The blocking logic is flexible enough to support a list of channels to block, as well as permutations of above.  However, there exists nothing to alter the default block scheme.
 
