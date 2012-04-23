@@ -1,8 +1,10 @@
-A allows for a single callcenter to service several companies, brands, or groups.
+A allows for a single callcenter to service several companies, brands, or groups.  A client can also be used to effect behavior of media for that specific client, while have a default behavior.  The default behavior is defined by the Default Client.
 
 ## Default client
 
 Every media must have a client associated with it, even if it's just the default client.  A default client also defines some options a client can have that tweaks some agent or media behavior.
+
+### Url pop
 
 Url pop, if set, will request an agent open the given interpolated url when they are successfully set ringing with the media.  The currently available variables are:
 
@@ -25,7 +27,13 @@ When an email for client "demo" comes in:
 
     http://demo.example.com/?type=email
 
-Autowrapup, if set, will automatically end an agent's wrapup state after the input number of seconds; this will set them either idle or released, depending on if a release was queued or not.
+### Autowrapup
+
+If set, will automatically end an agent's wrapup state after the input number of seconds; this will set them either idle or released, depending on if a release was queued or not.
+
+### Ringout
+
+Sets the number of seconds a media will ring to an agent before moving on.  Defaults to 60 seconds.
 
 ## Clients
 
