@@ -318,7 +318,7 @@ dummy_callcenter:stop_supped().
 <tr><td>call_max_life</td><td>{distribution, 900}</td><td>See dummy media manager</td><td>See dummy media manager</td></tr>
 <tr><td>agents</td><td>6</td><td>Positive integer</td><td>How many agents should exist at any given time.</td></tr>
 <tr><td>agent_max_calls</td><td>{20, 40}</td><td>Frequecny, see agent dummy connection</td><td>The maximum calls a newly started agent dummy connection will take; see agent dummy connection</td></tr>
-<tr><td>simulation_life</td><td>infinity</td><td>infinity, or Positive integer</td><td>How long, in seconds, the simulation should run for.</td></tr>
+<tr><td>simulation_life</td><td>infinity</td><td>infinity, or Positive integer</td><td>How long, in minutes, the simulation should run for.</td></tr>
 <tr><td>queues</td><td>any</td><td>See dummy media</td><td>See dummy media</td></tr>
 <tr><td>additional_queues</td><td>[]</td><td>{"queue name", QueueConfig}</td><td>Start additional queues that are not already running or in OpenACD's configuration.  If you need this, read the documentation in the code.</td></tr>
 <tr><td>agent_opts</td><td>
