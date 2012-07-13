@@ -138,7 +138,7 @@ When the media tries to ring an agent, it will fail the first time.  All other t
 <tr><td>voicemail</td><td>Send the media to voicemail.  Generally only voice calls can do this, but dummy media can fake it</td></tr>
 <tr><td>announce</td><td>Pretty much just swallowed up anyway</td></tr>
 <tr><td>stop_cook</td><td>Halt the cook process for some reason</td></tr>
-<tr><td>oncall</td><tr>An agent has picked up the ringing call</td></tr>
+<tr><td>oncall</td><td>An agent has picked up the ringing call</td></tr>
 <tr><td>agent_transfer</td><td>Before sending the media to another agent</td></tr>
 <tr><td>spy</td><td>A supervisor wants to spy on the media.  If successfuly, the supervisor just gets a message saying it 'worked'.</td></tr>
 <tr><td>warm_transfer_begin</td><td>Before starting a warm transfer</td></tr>
