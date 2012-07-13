@@ -285,7 +285,7 @@ A configuration file
 
 ```erlang
 % Comments are ignored
-{agent, 20}.
+{agents, 20}.
 % Note the period terminating the above line.
 {queues, any}.
 ```
