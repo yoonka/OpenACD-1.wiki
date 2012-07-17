@@ -17,4 +17,3 @@ For the Developer:
 * [[Miscellaneous]]
 * [[Building RPM]]
 * [[Creating a Plugin]]
-* [[Version 2 Todo]]
