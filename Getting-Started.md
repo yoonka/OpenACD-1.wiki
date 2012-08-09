@@ -63,7 +63,7 @@ Find and update the following lines:
     -name openacd@127.0.0.1
     -setcookie openacd
 
-And update them:
+And update them to:
 
     -sname openacd
     -setcookie ClueCon
