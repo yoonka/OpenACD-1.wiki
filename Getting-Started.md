@@ -47,7 +47,7 @@ The default erlang_events.conf.xml is not likely to work with the default OpenAC
 
 ## Setting FreeSWITCH to OpenACD's
 
-in `{$install_dir}/conf/autoload_conf/erlang_event.conf.xml`, set the folling parameters:
+in `{$install_dir}/conf/autoload_conf/erlang_event.conf.xml`, set the following parameters:
 
     <param name="cookie" value="ClueCon"/>
     <param name="shortname" value="true"/>
