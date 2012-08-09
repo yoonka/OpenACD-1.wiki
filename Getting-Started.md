@@ -52,7 +52,7 @@ in `{$install_dir}/conf/autoload_conf/erlang_event.conf.xml`, set the following 
     <param name="cookie" value="ClueCon"/>
     <param name="shortname" value="true"/>
 
-when FreeSWITCH starts it's erlang node, it will be named something like: `freeswitch@domain.example.com`, where `domain.example.com` is the domain setting of freeswitch.
+when FreeSWITCH starts its erlang node, it will be named something like: `freeswitch@domain.example.com`, where `domain.example.com` is the domain setting of freeswitch.
 
 ## Setting OpenACD to FreeSWITCH's
 
