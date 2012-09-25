@@ -49,28 +49,16 @@ The default erlang_events.conf.xml is not likely to work with the default OpenAC
 
 in `{$install_dir}/conf/autoload_conf/erlang_event.conf.xml`, set the following parameters:
 
-    <param name="cookie" value="ClueCon"/>
-    <param name="shortname" value="true"/>
+    <param name="cookie" value="openacd"/>
+    <param name="shortname" value="false"/>
 
 when FreeSWITCH starts its erlang node, it will be named something like: `freeswitch@domain.example.com`, where `domain.example.com` is the domain setting of freeswitch.
 
 ## Setting OpenACD to FreeSWITCH's
 
+It is suggested to leave OpenACD as-is and edit FreeSWITCH to match. However, if you wish to change OpenACD:
+
 If you haven't done a generate yet, you can edit `rel/files/vm.args`.  If you have done a generate, and don't want to regenerate, edit `rel/openacd/etc/vm.args`.
-
-Find and update the following lines:
-
-    -name openacd@127.0.0.1
-    -setcookie openacd
-
-And update them to:
-
-    -sname openacd
-    -setcookie ClueCon
-
-Alternatively, you can use devboot and define them on the command line:
-
-    ./devboot -c ClueCon -s openacd
 
 # Dialplan
 
