@@ -9,7 +9,7 @@ OpenACD uses a pure skill based routing engine with a priority queue and paralle
 
 ## Priority Queue
 
-A queue is a sorted list of medias which applies a set of skills and a recipe to each media that enters it.  An individual queue sorts media first by proirity, then by the time they entered queue.  Priority of medias is set by that media when they enter queue, with voice having a default priority of 10, email and voicemail a default priority of 30.  A lower number for priority places the media closer to the front of a queue.  Think 1st place, 2nd place, 3rd place, etc.
+A queue is a sorted list of medias which applies a set of skills and a recipe to each media that enters it.  An individual queue sorts media first by priority, then by the time they entered queue.  Priority of medias is set by that media when they enter queue, with voice having a default priority of 10, email and voicemail a default priority of 30.  A lower number for priority places the media closer to the front of a queue.  Think 1st place, 2nd place, 3rd place, etc.
 
 The priority of a media in queue can be altered either by the queue's recipe.  Thus, it's usually a good idea to have the recipe slowly prioritize over time lower priority media so they will eventually be moved to the front of the queue.  For example, the prioritize action once a tick (second), so after 30 seconds the email media has the same priority as any voice media.
 
@@ -60,7 +60,7 @@ OpenACD tries to keep over-skilled agents in reserve as it is harder to route a 
 
 Finally, the idle time allows for round-robin media offering if everything else is equal.
 
-An agent can only service a media if the media's skill list is a subset of the agent's skill list.  For example, an agent will a skill list of "awesome", "cool", "english" could service these medias:
+An agent can only service a media if the media's skill list is a subset of the agent's skill list.  For example, an agent with a skill list of "awesome", "cool", "english" could service these medias:
 
 * "awesome", "cool", "english"
 * "awesome", "english"
