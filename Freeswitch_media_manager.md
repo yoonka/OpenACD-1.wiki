@@ -12,7 +12,7 @@ The node name of the FreeSWITCH installation.  Usually freeswitch@<shortHostName
 
 This is the dial prefix OpenACD should place in front of outbound numbers or pstn numbers to try to call them.
 
-## Agent Ednpoint Dialstrings
+## Agent Endpoint Dialstrings
 
 Normally an agent will register to the FreeSWITCH instance that is paired with the OpenACD instance they are logging into.  To simplify the information the agent needs to provide, the data provided by the agent on login is combined with the appropriate endpoint to ring that agent.  Agent's that use the endpoint of PSTN use the generic Dial string.
 
